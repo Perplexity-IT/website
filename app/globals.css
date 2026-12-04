@@ -2389,3 +2389,11 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .hero-card { animation: none; }
 }
+
+
+.hero-demo::before {
+  display: none;
+}
+.hero-demo p.lede {
+  color: #334155;
+}
