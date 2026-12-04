@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { EMAIL, FAQS, MAILTO, PROCESS_STEPS, PROJECTS, SERVICES } from "../lib/site";
-import { HERO_SRC } from "../lib/images";
 import PlanCard from "../components/PlanCard";
 import ProjectCard from "../components/ProjectCard";
 import FAQ from "../components/FAQ";
@@ -36,11 +35,9 @@ export default function Home() {
       />
 
       {/* ---------- hero ---------- */}
-      <section
-        className="hero hero-premium"
-        style={{ backgroundImage: `url(${HERO_SRC})` }}
-      >
-        <div className="container">
+      <section className="hero hero-premium hero-demo">
+        <div className="container hero-grid">
+          <div className="hero-copy">
           <p className="hero-pill">
             <span className="hero-pill-dot" aria-hidden="true" />
             Salt Lake City · Serving clients worldwide
@@ -68,6 +65,24 @@ export default function Home() {
             Flat quotes before any work starts · You own everything · No
             lock-in
           </p>
+          </div>
+          <div className="hero-visual" aria-hidden="true">
+            <div className="hero-card">
+              <span className="hero-card-kicker">Perplexity IT</span>
+              <strong>Website + growth system</strong>
+              <div className="hero-card-bars">
+                <span style={{ width: "82%" }} />
+                <span style={{ width: "64%" }} />
+                <span style={{ width: "74%" }} />
+              </div>
+              <div className="hero-card-row">
+                <span>SEO</span><span>Ads</span><span>AI</span>
+              </div>
+            </div>
+            <span className="float-badge badge-one">Fast website</span>
+            <span className="float-badge badge-two">AI receptionist</span>
+            <span className="float-badge badge-three">Flat quote</span>
+          </div>
         </div>
       </section>
 
