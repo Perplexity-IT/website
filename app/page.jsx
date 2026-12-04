@@ -6,6 +6,7 @@ import ProjectCard from "../components/ProjectCard";
 import FAQ from "../components/FAQ";
 import Reveal from "../components/Reveal";
 import Icon from "../components/Icon";
+import LaunchEstimator from "../components/LaunchEstimator";
 
 export const metadata = {
   title: "Perplexity IT | Websites, SEO, Ads, AI & IT Services — Salt Lake City",
@@ -44,9 +45,9 @@ export default function Home() {
             <span className="hero-pill-dot" aria-hidden="true" />
             Salt Lake City · Serving clients worldwide
           </p>
-          <h1>
-            Get found first —{" "}
-            <span className="hero-accent">online and on Google.</span>
+          <h1 className="hero-title">
+            <span>Get online.</span> <span>Get found.</span>{" "}
+            <span className="hero-accent">Get customers.</span>
           </h1>
           <p className="lede">
             Perplexity IT builds fast websites, runs SEO and Meta + Google
@@ -67,6 +68,35 @@ export default function Home() {
             Flat quotes before any work starts · You own everything · No
             lock-in
           </p>
+        </div>
+      </section>
+
+      <div className="service-marquee" aria-hidden="true">
+        <div className="service-marquee-track">
+          {[...SERVICES, ...SERVICES].map((s, i) => (
+            <span key={`${s.id}-${i}`}>{s.title}</span>
+          ))}
+        </div>
+      </div>
+
+      <section className="stats-band" aria-label="Perplexity IT at a glance">
+        <div className="container stats-grid">
+          <div>
+            <strong>8</strong>
+            <span>services under one roof</span>
+          </div>
+          <div>
+            <strong>{PROJECTS.length}</strong>
+            <span>projects shipped and live</span>
+          </div>
+          <div>
+            <strong>500+</strong>
+            <span>mailboxes migrated to Microsoft 365</span>
+          </div>
+          <div>
+            <strong>1</strong>
+            <span>accountable partner, start to finish</span>
+          </div>
         </div>
       </section>
 
@@ -95,7 +125,7 @@ export default function Home() {
               </p>
             </div>
           </Reveal>
-          <div className="card-grid">
+          <div className="card-grid bento-grid">
             {SERVICES.map((s, i) => (
               <Reveal key={s.id} delay={(i % 3) * 80}>
                 <article className="card card-hover">
@@ -179,6 +209,24 @@ export default function Home() {
               </Reveal>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="section estimator-section" aria-labelledby="estimator-heading">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <p className="eyebrow">Start here</p>
+              <h2 id="estimator-heading">Build your project brief</h2>
+              <p>
+                Choose the pieces you need, copy the brief, and send it over.
+                No pressure, no fake numbers — just a clear first step.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal>
+            <LaunchEstimator />
+          </Reveal>
         </div>
       </section>
 
