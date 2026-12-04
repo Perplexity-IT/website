@@ -6,6 +6,7 @@ import FAQ from "../components/FAQ";
 import Reveal from "../components/Reveal";
 import Icon from "../components/Icon";
 import LaunchEstimator from "../components/LaunchEstimator";
+import HeroAvatar from "../components/HeroAvatar";
 
 export const metadata = {
   title: "Perplexity IT | Websites, SEO, Ads, AI & IT Services — Salt Lake City",
@@ -67,18 +68,7 @@ export default function Home() {
           </p>
           </div>
           <div className="hero-visual" aria-hidden="true">
-            <div className="hero-card">
-              <span className="hero-card-kicker">Perplexity IT</span>
-              <strong>Website + growth system</strong>
-              <div className="hero-card-bars">
-                <span style={{ width: "82%" }} />
-                <span style={{ width: "64%" }} />
-                <span style={{ width: "74%" }} />
-              </div>
-              <div className="hero-card-row">
-                <span>SEO</span><span>Ads</span><span>AI</span>
-              </div>
-            </div>
+            <HeroAvatar />
             <span className="float-badge badge-one">Fast website</span>
             <span className="float-badge badge-two">AI receptionist</span>
             <span className="float-badge badge-three">Flat quote</span>
