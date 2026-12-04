@@ -2396,7 +2396,7 @@ img {
 }
 .badge-one { top: 34px; left: 6%; }
 .badge-two { right: 2%; top: 112px; }
-.badge-three { left: 12%; bottom: 38px; }
+.badge-three { right: 6%; bottom: 38px; }
 @keyframes hero-float {
   0%, 100% { transform: rotate(-4deg) rotateX(7deg) rotateY(-9deg) translateY(0); }
   50% { transform: rotate(-3deg) rotateX(5deg) rotateY(-7deg) translateY(-12px); }
