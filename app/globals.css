@@ -495,8 +495,8 @@ img {
 }
 
 /* ---------- hero ----------
-   Photo hero: the Salt Lake valley (Wasatch cover, cropped to the
-   mountains + downtown skyline with the baked-in logo/text cut out)
+   Photo hero: the daytime downtown Salt Lake skyline
+   (mountains + distinct glass towers)
    under a dark navy overlay — darkest on the left where the headline
    sits, lighter on the right so the valley stays visible. The image
    itself is set inline from page.jsx (HERO_SRC data URI). */
@@ -506,10 +506,8 @@ img {
   color: #fff;
   background-color: #00142b;
   background-size: cover;
-  /* 72%: pulls the downtown buildings (lower third of the photo) up
-     into the visible band instead of cropping them below the fold.
-     Was 60% — that showed mostly mountains and hid the towers. */
-  background-position: center 72%;
+  /* Crop is pre-framed on the downtown towers, so center it. */
+  background-position: center 50%;
   background-repeat: no-repeat;
 }
 
@@ -2561,14 +2559,14 @@ img {
 }
 
 /* ---------- photo hero + standing avatar (Dec 8, 2026) ----------
-   Hero background is the Salt Lake valley photo (HERO_SRC, set inline
+   Hero background is the daytime downtown Salt Lake skyline photo (HERO_SRC, set inline
    from page.jsx) with the dark navy overlay back on, so the white
    headline reads over the mountains + downtown. The avatar stands
    full-body with no portrait frame around him. */
 .hero-photo {
   background-color: #00142b;
   background-size: cover;
-  background-position: center 62%;
+  background-position: center 50%;
   background-repeat: no-repeat;
 }
 .hero-photo::before {
