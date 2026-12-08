@@ -41,7 +41,7 @@ export default function About() {
             <p>
               I&apos;m a systems engineer based in Salt Lake City with 7+
               years in IT. By day I&apos;ve run Microsoft 365 for 1,000+
-              users, migrated 500+ mailboxes to Exchange Online with zero
+              users, migrated 5000+ mailboxes to Exchange Online with zero
               data loss, and moved on-premises identity to the cloud with
               zero downtime.
             </p>

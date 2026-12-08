@@ -7,6 +7,7 @@ import Reveal from "../components/Reveal";
 import Icon from "../components/Icon";
 import LaunchEstimator from "../components/LaunchEstimator";
 import HeroMockup from "../components/HeroMockup";
+import HeroSnow from "../components/HeroSnow";
 
 export const metadata = {
   title: "Perplexity IT | Websites, SEO, Ads, AI & IT Services — Salt Lake City",
@@ -38,6 +39,7 @@ export default function Home() {
         className="hero hero-premium hero-demo hero-photo"
         style={{ backgroundImage: `url(${HERO_SRC})` }}
       >
+        <HeroSnow />
         <div className="container hero-grid">
           <div className="hero-copy">
           <p className="hero-pill">
@@ -89,7 +91,7 @@ export default function Home() {
             <span>services under one roof</span>
           </div>
           <div>
-            <strong>500+</strong>
+            <strong>5000+</strong>
             <span>mailboxes migrated to Microsoft 365</span>
           </div>
           <div>

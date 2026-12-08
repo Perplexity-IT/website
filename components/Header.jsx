@@ -16,7 +16,23 @@ export default function Header() {
   const [companyOpen, setCompanyOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef(null);
+  const closeTimer = useRef(null);
   const pathname = usePathname();
+
+  // Delayed close: forgives a diagonal / slightly slow move from the
+  // Services button down into the menu. Cancelled on any re-enter.
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setMegaOpen(false), 150);
+  };
+
+  useEffect(() => () => cancelClose(), []);
 
   // Close menus on navigation and on Escape.
   useEffect(() => {
@@ -69,12 +85,7 @@ export default function Header() {
         </div>
       </div>
 
-      <div
-        className="container mega-wrap"
-        ref={navRef}
-        onMouseEnter={() => setMegaOpen(true)}
-        onMouseLeave={() => setMegaOpen(false)}
-      >
+      <div className="container mega-wrap" ref={navRef}>
         <nav className="nav-row" aria-label="Main">
           <Link href="/" className="logo-link" aria-label="Perplexity IT — home">
             <img
@@ -89,7 +100,11 @@ export default function Header() {
           <div className="nav-links">
             <div
               className="nav-item"
-              onMouseEnter={() => setMegaOpen(true)}
+              onMouseEnter={() => {
+                cancelClose();
+                setMegaOpen(true);
+              }}
+              onMouseLeave={scheduleClose}
             >
               <button
                 type="button"
@@ -160,8 +175,11 @@ export default function Header() {
         {megaOpen && (
           <div
             className="mega-menu"
-            onMouseEnter={() => setMegaOpen(true)}
-            onMouseLeave={() => setMegaOpen(false)}
+            onMouseEnter={() => {
+              cancelClose();
+              setMegaOpen(true);
+            }}
+            onMouseLeave={scheduleClose}
           >
             <div className="mega-grid">
               <div>

@@ -80,7 +80,7 @@ const SERVICES_DETAIL = [
     title: "Email Migration",
     question: "Can Perplexity IT move our email to Microsoft 365?",
     intro:
-      "Move your email to Microsoft 365 without losing a single message — 500+ mailboxes migrated to Exchange Online with zero data loss, planned around your schedule.",
+      "Move your email to Microsoft 365 without losing a single message — 5000+ mailboxes migrated to Exchange Online with zero data loss, planned around your schedule.",
     points: [
       "Mailboxes, calendars, contacts, and shared mailboxes moved over",
       "Planned cutover — your team keeps working through the move",
