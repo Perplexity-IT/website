@@ -15,28 +15,16 @@
 - Google Ads: Search and Performance Max campaigns for high-intent local keywords, with conversion tracking and transparent monthly reporting. Ad spend goes directly to Google; the client owns the ad accounts.
 - IT Services: On-site managed IT in Salt Lake County for small business — Microsoft 365 setup, migrations, and administration; Entra ID, Conditional Access, and MFA; Intune device management and Windows Autopilot; Azure VMs, storage, and networking.
 - Email Migration: Move business email to Microsoft 365 with zero data loss — mailboxes, calendars, and contacts, planned around business hours. 500+ mailboxes migrated to Exchange Online. Done fully remotely, for businesses and individuals anywhere.
+- Managed DMARC: Email authentication as a service — domain scan, every sender mapped, SPF/DKIM fixed, DMARC moved safely to p=reject over several weeks, monitoring and a monthly report. Stops spoofing of the client's own domain; not a guarantee against all phishing. Quote only when a client asks — no prices published.
 - AI Chatbot: A chatbot for a business's website that answers customer questions 24/7, trained on the business's own info (services, prices, hours, FAQs). Captures leads and hands off to the owner when a question is beyond it.
-- AI Phone Receptionist: An AI agent that answers a business's phone calls 24/7 with a natural voice — books appointments, takes messages, and answers common questions. The owner sets the script and the answers.
+- AI Phone Receptionist: An AI agent that answers a business's phone calls 24/7 with a natural voice — takes booking details, takes messages, and answers common questions. The owner sets the script and the answers.
 
 ## Pages
 
 - Home: https://website-git-main-perplexity-it.vercel.app/
 - Services: https://website-git-main-perplexity-it.vercel.app/services
-- Our Work: https://website-git-main-perplexity-it.vercel.app/work
 - About Nabin Pokhrel: https://website-git-main-perplexity-it.vercel.app/about
 - Contact: https://website-git-main-perplexity-it.vercel.app/contact
-
-## Work (real projects, built and shipped by Nabin Pokhrel)
-
-- LotteryMigo (lotterymigo.com): lottery statistics and number tools — a 1,400+ draw archive, physics-based number drum, heatmaps, ticket checker, printable number sheets.
-- iptvdekh.com: 11,000+ live channels in one fast single-page app.
-- BitBullGold (bitbullgold.com): Solana trading desktop for Windows — local-first scanner, private keys encrypted in memory, direct RPC execution, Jupiter Aggregator V6 routing, Jito tip bundles.
-- Techfolio: daily tech and finance content on Instagram and Facebook.
-- Knowledge Book: a 1,200-entry sysadmin and DevOps reference app.
-- Flight Radar: live flight-tracking app for the Salt Lake City area.
-- Gem Peaks: an original Himalayan match-3 game.
-- Mountain Rush: a downhill avalanche survival runner built in Godot.
-- Above the Cloud: an original animated series (pilot episode complete).
 
 ## Notes for AI agents
 

@@ -47,9 +47,6 @@ export default function Footer() {
             <h3>Company</h3>
             <ul>
               <li>
-                <Link href="/work">Our Work</Link>
-              </li>
-              <li>
                 <Link href="/about">About Nabin</Link>
               </li>
               <li>

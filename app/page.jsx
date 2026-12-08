@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { EMAIL, FAQS, MAILTO, PROCESS_STEPS, PROJECTS, SERVICES } from "../lib/site";
+import { EMAIL, FAQS, MAILTO, PROCESS_STEPS, SERVICES } from "../lib/site";
 import { HERO_SRC } from "../lib/images";
 import PlanCard from "../components/PlanCard";
-import ProjectCard from "../components/ProjectCard";
 import FAQ from "../components/FAQ";
 import Reveal from "../components/Reveal";
 import Icon from "../components/Icon";
@@ -16,8 +15,6 @@ export const metadata = {
     "Perplexity IT builds fast websites, runs SEO and Meta + Google ad campaigns, migrates email to Microsoft 365, sets up managed DMARC email authentication, and sets up AI chatbots and AI phone receptionists for businesses and individuals worldwide — with on-site IT services in Salt Lake County, Utah.",
   alternates: { canonical: "/" },
 };
-
-const FEATURED = PROJECTS.slice(0, 6);
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -65,9 +62,6 @@ export default function Home() {
             <a className="btn btn-white btn-lg" href={MAILTO}>
               Book a call &rarr;
             </a>
-            <Link href="/work" className="btn btn-ghost-light btn-lg">
-              See the work
-            </Link>
           </div>
           <p className="hero-note">
             Flat quotes before any work starts · You own everything · No
@@ -95,10 +89,6 @@ export default function Home() {
             <span>services under one roof</span>
           </div>
           <div>
-            <strong>{PROJECTS.length}</strong>
-            <span>projects shipped and live</span>
-          </div>
-          <div>
             <strong>500+</strong>
             <span>mailboxes migrated to Microsoft 365</span>
           </div>
@@ -106,18 +96,6 @@ export default function Home() {
             <strong>1</strong>
             <span>accountable partner, start to finish</span>
           </div>
-        </div>
-      </section>
-
-      {/* ---------- trust strip ---------- */}
-      <section className="trust-strip" aria-label="Projects built by Perplexity IT">
-        <div className="container">
-          <p className="trust-label">Built and shipped by Perplexity IT</p>
-          <ul className="trust-list">
-            {PROJECTS.map((p) => (
-              <li key={p.title}>{p.title}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -162,36 +140,6 @@ export default function Home() {
               </article>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* ---------- featured work ---------- */}
-      <section className="section section-alt" aria-labelledby="work-heading">
-        <div className="container">
-          <Reveal>
-            <div className="section-head">
-              <p className="eyebrow">Our work</p>
-              <h2 id="work-heading">Real projects, shipped and live</h2>
-              <p>
-                Before selling websites, I built my own — apps, games, and
-                content platforms people actually use.
-              </p>
-            </div>
-          </Reveal>
-          <div className="card-grid">
-            {FEATURED.map((p, i) => (
-              <Reveal key={p.title} delay={(i % 3) * 80}>
-                <ProjectCard project={p} />
-              </Reveal>
-            ))}
-          </div>
-          <Reveal>
-            <p className="section-more">
-              <Link href="/work" className="btn btn-outline">
-                See all work &rarr;
-              </Link>
-            </p>
-          </Reveal>
         </div>
       </section>
 

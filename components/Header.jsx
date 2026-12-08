@@ -69,7 +69,12 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="container mega-wrap" ref={navRef}>
+      <div
+        className="container mega-wrap"
+        ref={navRef}
+        onMouseEnter={() => setMegaOpen(true)}
+        onMouseLeave={() => setMegaOpen(false)}
+      >
         <nav className="nav-row" aria-label="Main">
           <Link href="/" className="logo-link" aria-label="Perplexity IT — home">
             <img
@@ -85,7 +90,6 @@ export default function Header() {
             <div
               className="nav-item"
               onMouseEnter={() => setMegaOpen(true)}
-              onMouseLeave={() => setMegaOpen(false)}
             >
               <button
                 type="button"
@@ -99,12 +103,6 @@ export default function Header() {
               >
                 Services <span className="caret">▾</span>
               </button>
-            </div>
-
-            <div className="nav-item">
-              <Link href="/work" className="nav-link">
-                Our Work
-              </Link>
             </div>
 
             <div className="nav-item">
@@ -209,7 +207,6 @@ export default function Header() {
             </div>
             <div className="mega-footer">
               <Link href="/services">All services &rarr;</Link>
-              <Link href="/work">See our work &rarr;</Link>
             </div>
           </div>
         )}
@@ -226,7 +223,6 @@ export default function Header() {
             {s.title}
           </Link>
         ))}
-        <Link href="/work">Our Work</Link>
         <Link href="/#plans">Pricing</Link>
         <Link href="/about">About Nabin</Link>
         <Link href="/contact">Contact</Link>

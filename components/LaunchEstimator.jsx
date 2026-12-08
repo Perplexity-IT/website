@@ -4,25 +4,15 @@ import { useMemo, useState } from "react";
 import { EMAIL } from "../lib/site";
 
 const OPTIONS = [
-  { id: "motion", label: "Signature motion", agency: 4200 },
-  { id: "seo", label: "SEO setup", agency: 900 },
-  { id: "ai", label: "AI chatbot", agency: 1800 },
-  { id: "ads", label: "Ads launch setup", agency: 1500 },
+  { id: "motion", label: "Signature motion" },
+  { id: "seo", label: "SEO setup" },
+  { id: "ai", label: "AI chatbot" },
+  { id: "ads", label: "Ads launch setup" },
 ];
 
 export default function LaunchEstimator() {
   const [selected, setSelected] = useState(["motion", "seo"]);
   const [copied, setCopied] = useState(false);
-
-  const agencyTotal = useMemo(
-    () =>
-      10000 +
-      OPTIONS.filter((o) => selected.includes(o.id)).reduce(
-        (sum, o) => sum + o.agency,
-        0
-      ),
-    [selected]
-  );
 
   const brief = useMemo(() => {
     const picks = OPTIONS.filter((o) => selected.includes(o.id))
@@ -50,12 +40,11 @@ export default function LaunchEstimator() {
   return (
     <div className="estimator-card">
       <div className="estimator-main">
-        <p className="eyebrow">Quote comparison</p>
-        <h3>Agency-style scope vs. one accountable builder</h3>
+        <p className="eyebrow">Get a quote</p>
+        <h3>Pick what you need, get one flat quote</h3>
         <p>
-          Pick the pieces you want. The agency number is an illustrative
-          comparison for a premium build; Perplexity IT quotes one flat price
-          before work starts.
+          Pick the pieces you want. Perplexity IT quotes one flat price
+          before work starts — no price list, no surprises.
         </p>
         <div className="estimator-options" aria-label="Project options">
           {OPTIONS.map((o) => {
@@ -68,14 +57,10 @@ export default function LaunchEstimator() {
                 aria-pressed={active}
                 onClick={() => toggle(o.id)}
               >
-                {o.label} · ${o.agency.toLocaleString()}
+                {o.label}
               </button>
             );
           })}
-        </div>
-        <div className="estimator-total">
-          <span>Illustrative agency total</span>
-          <strong>${agencyTotal.toLocaleString()}</strong>
         </div>
         <p className="estimator-note">
           Perplexity IT: flat quote confirmed on a call, you own the site and
