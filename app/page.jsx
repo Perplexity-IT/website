@@ -45,7 +45,7 @@ export default function Home() {
             Salt Lake City · Serving clients worldwide
           </p>
           <h1 className="hero-title">
-            Websites. SEO. Microsoft 365.{" "}
+            Websites. SEO. Email Delivery.{" "}
             <span className="hero-accent">AI.</span>
           </h1>
           <p className="hero-subline">
@@ -55,7 +55,7 @@ export default function Home() {
           <ul className="hero-checklist">
             <li>Fast websites</li>
             <li>Google &amp; Meta Ads</li>
-            <li>Microsoft 365 migrations</li>
+            <li>Email migration &amp; deliverability</li>
             <li>AI chatbots &amp; receptionists</li>
           </ul>
           <div className="hero-ctas">
