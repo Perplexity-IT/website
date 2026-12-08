@@ -6,8 +6,7 @@ import FAQ from "../components/FAQ";
 import Reveal from "../components/Reveal";
 import Icon from "../components/Icon";
 import LaunchEstimator from "../components/LaunchEstimator";
-import HeroAvatar from "../components/HeroAvatar";
-import HeroSnow from "../components/HeroSnow";
+import HeroMockup from "../components/HeroMockup";
 
 export const metadata = {
   title: "Perplexity IT | Websites, SEO, Ads, AI & IT Services — Salt Lake City",
@@ -39,7 +38,6 @@ export default function Home() {
         className="hero hero-premium hero-demo hero-photo"
         style={{ backgroundImage: `url(${HERO_SRC})` }}
       >
-        <HeroSnow />
         <div className="container hero-grid">
           <div className="hero-copy">
           <p className="hero-pill">
@@ -47,20 +45,19 @@ export default function Home() {
             Salt Lake City · Serving clients worldwide
           </p>
           <h1 className="hero-title">
-            <span>Get online.</span> <span>Get found.</span>{" "}
-            <span className="hero-accent">Get customers.</span>
+            Websites. SEO. Microsoft 365.{" "}
+            <span className="hero-accent">AI.</span>
           </h1>
-          <p className="lede">
-            I&apos;m Nabin Pokhrel. I build fast websites for small
-            businesses, run their Google and Meta ads, move their email
-            to Microsoft 365, and set up AI chatbots and a phone
-            receptionist that actually picks up the phone. I also lock
-            down business email with managed DMARC, so nobody can send
-            fake invoices from your domain. I work from Salt Lake City
-            — mostly with local businesses, and remotely with anyone,
-            anywhere. One person, me, from the first call to launch,
-            and after.
+          <p className="hero-subline">
+            We help Utah businesses get more customers and run better
+            technology.
           </p>
+          <ul className="hero-checklist">
+            <li>Fast websites</li>
+            <li>Google &amp; Meta Ads</li>
+            <li>Microsoft 365 migrations</li>
+            <li>AI chatbots &amp; receptionists</li>
+          </ul>
           <div className="hero-ctas">
             <a className="btn btn-white btn-lg" href={MAILTO}>
               Book a call &rarr;
@@ -71,8 +68,8 @@ export default function Home() {
             lock-in
           </p>
           </div>
-          <div className="hero-visual" aria-hidden="true">
-            <HeroAvatar />
+          <div className="hero-visual">
+            <HeroMockup />
           </div>
         </div>
       </section>
@@ -108,11 +105,10 @@ export default function Home() {
           <Reveal>
             <div className="section-head">
               <p className="eyebrow">Services</p>
-              <h2 id="services-heading">What I can do for your business</h2>
+              <h2 id="services-heading">Everything you need online</h2>
               <p>
-                I do the work myself — your website, your rankings, your
-                ads, your email, and your IT. No account managers, no
-                hand-offs, no jargon.
+                One partner for your website, your rankings, your ads, and
+                your IT — no agencies, no hand-offs, no jargon.
               </p>
             </div>
           </Reveal>
