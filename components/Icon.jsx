@@ -104,6 +104,14 @@ const PATHS = {
       <path d="m22 7-10 6L2 7" />
     </>
   ),
+  "mail-shield": (
+    <>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-10 6L2 7" />
+      <path d="M12 2.5 17 4.2v4c0 3.2-2.1 5.5-5 7-2.9-1.5-5-3.8-5-7v-4l5-1.7z" fill="var(--surface, #fff)" />
+      <path d="m10 8.2 1.4 1.4 2.6-2.8" />
+    </>
+  ),
   sparkle: (
     <>
       <path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z" />

@@ -5,7 +5,7 @@ import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd";
 export const metadata = {
   title: "Contact — Perplexity IT",
   description:
-    "Contact Perplexity IT in Salt Lake City: email nabin@perplexityit.com to book a call about web development, SEO, Meta ads, Google ads, email migration, IT services, an AI chatbot, or an AI phone receptionist.",
+    "Contact Perplexity IT in Salt Lake City: email nabin@perplexityit.com to book a call about web development, SEO, Meta ads, Google ads, email migration, managed DMARC, IT services, an AI chatbot, or an AI phone receptionist.",
   alternates: { canonical: "/contact" },
 };
 

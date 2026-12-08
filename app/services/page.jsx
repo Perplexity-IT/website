@@ -2,9 +2,9 @@ import { MAILTO } from "../../lib/site";
 import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd";
 
 export const metadata = {
-  title: "Services — Web Development, SEO, Meta Ads, Google Ads, IT Services, Email Migration, AI Chatbot & AI Phone Receptionist",
+  title: "Services — Web Development, SEO, Meta Ads, Google Ads, IT Services, Email Migration, Managed DMARC, AI Chatbot & AI Phone Receptionist",
   description:
-    "Perplexity IT services for businesses and individuals worldwide: fast websites, SEO, Meta and Google ad campaigns, email migration to Microsoft 365, an AI chatbot for your website, and an AI phone receptionist that answers every call. On-site IT services in Salt Lake County, Utah.",
+    "Perplexity IT services for businesses and individuals worldwide: fast websites, SEO, Meta and Google ad campaigns, email migration to Microsoft 365, managed DMARC email authentication, an AI chatbot for your website, and an AI phone receptionist that answers every call. On-site IT services in Salt Lake County, Utah.",
   alternates: { canonical: "/services" },
 };
 
@@ -89,6 +89,22 @@ const SERVICES_DETAIL = [
     ],
   },
   {
+    id: "managed-dmarc",
+    title: "Managed DMARC",
+    question: "What does Perplexity IT's Managed DMARC service do?",
+    intro:
+      "Stops anyone from sending email that looks like it came from your domain — fake invoices, fake quotes, phishing links to your customers — without breaking your real mail.",
+    points: [
+      "Full domain scan: every service that sends mail as your business, mapped in one list",
+      "SPF fixed: one clean record, under the 10-lookup limit",
+      "DKIM turned on and aligned for every legitimate sender",
+      "DMARC moved safely to full enforcement (p=reject) step by step over a few weeks — never rushed, so invoices and password resets keep flowing",
+      "Monthly report: who sent as your domain, what passed, what was blocked",
+      "Spoofing alerts when a new unknown sender appears",
+    ],
+    note: "It stops spoofing of your own domain — it does not stop phishing from other domains or a compromised mailbox, and enforcement takes weeks of report data, not a day.",
+  },
+  {
     id: "ai-chatbot",
     title: "AI Chatbot",
     question: "What is Perplexity IT's AI chatbot?",
@@ -111,7 +127,7 @@ const SERVICES_DETAIL = [
       "An AI agent that answers your business phone with a natural voice, 24/7 — so no call goes unanswered, even when you're busy, closed, or with another customer.",
     points: [
       "Answers every call, any time of day",
-      "Books appointments into your calendar",
+      "Takes booking details — name, number, preferred time — and sends them to you",
       "Takes messages and sends them straight to you",
       "Answers common questions: hours, location, services, prices",
       "You set the script and the answers — it only says what you tell it to",
@@ -132,7 +148,7 @@ export default function Services() {
         <p className="eyebrow">Services</p>
         <h1>What we do</h1>
         <p>
-          Eight services, one person accountable. Every engagement starts with
+          Nine services, one person accountable. Every engagement starts with
           a conversation — book a call and we&apos;ll scope it together.
         </p>
       </div>
@@ -207,7 +223,7 @@ export default function Services() {
 
       <section className="section" style={{ paddingTop: 32 }}>
         <div className="contact-card">
-          <h2>Need one of these — or all eight?</h2>
+          <h2>Need one of these — or all nine?</h2>
           <p>
             Email me with what you&apos;re looking for and I&apos;ll reply
             with next steps and a flat quote.

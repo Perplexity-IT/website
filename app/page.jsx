@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EMAIL, FAQS, MAILTO, PROCESS_STEPS, PROJECTS, SERVICES } from "../lib/site";
+import { HERO_SRC } from "../lib/images";
 import PlanCard from "../components/PlanCard";
 import ProjectCard from "../components/ProjectCard";
 import FAQ from "../components/FAQ";
@@ -7,11 +8,12 @@ import Reveal from "../components/Reveal";
 import Icon from "../components/Icon";
 import LaunchEstimator from "../components/LaunchEstimator";
 import HeroAvatar from "../components/HeroAvatar";
+import HeroSnow from "../components/HeroSnow";
 
 export const metadata = {
   title: "Perplexity IT | Websites, SEO, Ads, AI & IT Services — Salt Lake City",
   description:
-    "Perplexity IT builds fast websites, runs SEO and Meta + Google ad campaigns, migrates email to Microsoft 365, and sets up AI chatbots and AI phone receptionists for businesses and individuals worldwide — with on-site IT services in Salt Lake County, Utah.",
+    "Perplexity IT builds fast websites, runs SEO and Meta + Google ad campaigns, migrates email to Microsoft 365, sets up managed DMARC email authentication, and sets up AI chatbots and AI phone receptionists for businesses and individuals worldwide — with on-site IT services in Salt Lake County, Utah.",
   alternates: { canonical: "/" },
 };
 
@@ -36,7 +38,11 @@ export default function Home() {
       />
 
       {/* ---------- hero ---------- */}
-      <section className="hero hero-premium hero-demo">
+      <section
+        className="hero hero-premium hero-demo hero-photo"
+        style={{ backgroundImage: `url(${HERO_SRC})` }}
+      >
+        <HeroSnow />
         <div className="container hero-grid">
           <div className="hero-copy">
           <p className="hero-pill">
@@ -49,7 +55,8 @@ export default function Home() {
           </h1>
           <p className="lede">
             Perplexity IT builds fast websites, runs SEO and Meta + Google
-            ad campaigns, migrates email to Microsoft 365, and sets up AI
+            ad campaigns, migrates email to Microsoft 365, protects your
+            domain with managed DMARC, and sets up AI
             chatbots and AI phone receptionists for businesses and individuals anywhere —
             with on-site managed IT for Salt Lake County businesses — all
             by Nabin Pokhrel, a systems engineer who ships real products.
@@ -69,9 +76,6 @@ export default function Home() {
           </div>
           <div className="hero-visual" aria-hidden="true">
             <HeroAvatar />
-            <span className="float-badge badge-one">Fast website</span>
-            <span className="float-badge badge-two">AI receptionist</span>
-            <span className="float-badge badge-three">Flat quote</span>
           </div>
         </div>
       </section>
@@ -87,7 +91,7 @@ export default function Home() {
       <section className="stats-band" aria-label="Perplexity IT at a glance">
         <div className="container stats-grid">
           <div>
-            <strong>8</strong>
+            <strong>9</strong>
             <span>services under one roof</span>
           </div>
           <div>
