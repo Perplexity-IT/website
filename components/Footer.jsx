@@ -72,6 +72,25 @@ export default function Footer() {
           <span>© 2026 Perplexity IT. All rights reserved.</span>
           <span>Last updated: November 23, 2026</span>
           <span>Built in Salt Lake City, Utah.</span>
+          <span>
+            Hero photo:{" "}
+            <a
+              href="https://commons.wikimedia.org/wiki/File:SLC_Skyline_2024.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              SLC Skyline 2024
+            </a>{" "}
+            by Invictus323,{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CC BY 4.0
+            </a>
+            , via Wikimedia Commons.
+          </span>
         </div>
       </div>
     </footer>

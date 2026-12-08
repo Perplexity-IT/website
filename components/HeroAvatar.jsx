@@ -53,7 +53,7 @@ export default function HeroAvatar() {
         const skin = mat(0xe8b48c, 0.55);
         const hairMat = mat(0x241a16, 0.8);
         const dark = mat(0x111827, 0.75);
-        const coatMat = mat(0x1f2937, 0.7);
+        const coatMat = mat(0x004383, 0.7); // Perplexity brand blue (v3 logo / --blue)
         const trouserMat = mat(0x1e293b, 0.75);
         const shoeMat = mat(0x0b1220, 0.6);
         const white = mat(0xffffff, 0.35);
@@ -65,15 +65,32 @@ export default function HeroAvatar() {
         const coat = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 1.05, 1.55, 20), coatMat);
         coat.position.y = -0.55;
         avatar.add(coat);
-        const turtleneck = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.55, 16), dark);
-        turtleneck.position.y = 0.28;
-        avatar.add(turtleneck);
+        const shirt = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.55, 16), white);
+        shirt.position.y = 0.28;
+        avatar.add(shirt);
         [-0.42, 0.42].forEach((x) => {
           const lapel = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.85, 0.08), coatMat);
           lapel.position.set(x, -0.15, 0.72);
           lapel.rotation.z = x < 0 ? 0.28 : -0.28;
           avatar.add(lapel);
         });
+        // Small white "P" brand mark on the left chest of the blazer.
+        const pCanvas = document.createElement("canvas");
+        pCanvas.width = 128;
+        pCanvas.height = 128;
+        const pctx = pCanvas.getContext("2d");
+        pctx.clearRect(0, 0, 128, 128);
+        pctx.fillStyle = "#ffffff";
+        pctx.font = "bold 96px Arial, sans-serif";
+        pctx.textAlign = "center";
+        pctx.textBaseline = "middle";
+        pctx.fillText("P", 64, 70);
+        const pMark = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.22, 0.22),
+          new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pCanvas), transparent: true })
+        );
+        pMark.position.set(-0.38, -0.02, 0.85);
+        avatar.add(pMark);
 
         const head = new THREE.Group();
         head.position.y = 1.05;
