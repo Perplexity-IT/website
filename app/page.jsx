@@ -84,23 +84,6 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="stats-band" aria-label="Perplexity IT at a glance">
-        <div className="container stats-grid">
-          <div>
-            <strong>9</strong>
-            <span>services under one roof</span>
-          </div>
-          <div>
-            <strong>5000+</strong>
-            <span>mailboxes migrated to Microsoft 365</span>
-          </div>
-          <div>
-            <strong>1</strong>
-            <span>accountable partner, start to finish</span>
-          </div>
-        </div>
-      </section>
-
       {/* ---------- services ---------- */}
       <section className="section" aria-labelledby="services-heading">
         <div className="container">
@@ -129,7 +112,7 @@ export default function Home() {
                 </article>
               </Reveal>
             ))}
-            <Reveal delay={160}>
+            <Reveal delay={160} className="services-cta-card">
               <article className="card card-hover" style={{ background: "var(--blue)", borderColor: "var(--blue)" }}>
                 <h3 style={{ color: "#fff" }}>Not sure where to start?</h3>
                 <p style={{ color: "#d6e7f5" }}>

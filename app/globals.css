@@ -510,15 +510,18 @@ img {
   background-repeat: no-repeat;
 }
 
-/* Dark navy overlay: heavy on the left for headline contrast, lighter
-   on the right so the valley shows through. */
+/* Dark navy overlay: light enough that the downtown buildings and
+   mountains actually show through — the headline stays readable
+   because the copy sits on the darker left third, not because the
+   whole photo is buried. (Was 0.90/0.74/0.50/0.34 — that hid the
+   buildings entirely, which is why the background looked missing.) */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(0, 16, 34, 0.90) 0%, rgba(0, 16, 34, 0.74) 40%, rgba(0, 16, 34, 0.50) 70%, rgba(0, 16, 34, 0.34) 100%),
-    linear-gradient(180deg, rgba(0, 16, 34, 0.30) 0%, rgba(0, 16, 34, 0.08) 35%, rgba(0, 16, 34, 0.52) 100%);
+    linear-gradient(90deg, rgba(0, 16, 34, 0.68) 0%, rgba(0, 16, 34, 0.48) 40%, rgba(0, 16, 34, 0.26) 70%, rgba(0, 16, 34, 0.12) 100%),
+    linear-gradient(180deg, rgba(0, 16, 34, 0.22) 0%, rgba(0, 16, 34, 0.05) 35%, rgba(0, 16, 34, 0.38) 100%);
   pointer-events: none;
 }
 
@@ -640,7 +643,13 @@ img {
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 28px;
+}
+
+/* Extra breathing room before the blue "Book a call" card that follows
+   the AI Chatbot / AI Phone Receptionist cards in the services grid. */
+.services-cta-card {
+  margin-top: 20px;
 }
 
 .card-grid.two {
@@ -971,12 +980,13 @@ img {
     padding-bottom: 64px;
   }
 
-  /* On narrow screens the headline spans the full width, so the
-     overlay stays darker across the whole hero. */
+  /* On narrow screens keep the overlay light too — the photo must
+     stay visible; the headline gets a text shadow instead of a
+     darker wash. */
   .hero::before {
     background:
-      linear-gradient(90deg, rgba(0, 16, 34, 0.84) 0%, rgba(0, 16, 34, 0.74) 50%, rgba(0, 16, 34, 0.64) 100%),
-      linear-gradient(180deg, rgba(0, 16, 34, 0.30) 0%, rgba(0, 16, 34, 0.10) 35%, rgba(0, 16, 34, 0.52) 100%);
+      linear-gradient(90deg, rgba(0, 16, 34, 0.62) 0%, rgba(0, 16, 34, 0.50) 50%, rgba(0, 16, 34, 0.34) 100%),
+      linear-gradient(180deg, rgba(0, 16, 34, 0.22) 0%, rgba(0, 16, 34, 0.06) 35%, rgba(0, 16, 34, 0.38) 100%);
   }
 
   .section {
