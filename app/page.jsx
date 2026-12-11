@@ -5,7 +5,6 @@ import PlanCard from "../components/PlanCard";
 import FAQ from "../components/FAQ";
 import Reveal from "../components/Reveal";
 import Icon from "../components/Icon";
-import LaunchEstimator from "../components/LaunchEstimator";
 import HeroMockup from "../components/HeroMockup";
 import HeroSnow from "../components/HeroSnow";
 
@@ -262,25 +261,6 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------- brief builder ---------- */}
-      <section className="section estimator-section" aria-labelledby="estimator-heading">
-        <div className="container">
-          <Reveal>
-            <div className="section-head">
-              <p className="eyebrow">Start here</p>
-              <h2 id="estimator-heading">Build your project brief</h2>
-              <p>
-                Three quick steps, then the brief opens in your email ready
-                to send. A clear first step, nothing more.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal>
-            <LaunchEstimator />
           </Reveal>
         </div>
       </section>

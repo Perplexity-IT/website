@@ -2304,77 +2304,11 @@ img {
   position: relative;
   overflow: hidden;
 }
-.estimator-section { background: var(--surface); }
-.estimator-card {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 22px;
-  align-items: stretch;
-}
-.estimator-main,
-.brief-box {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 26px;
-  box-shadow: 0 18px 45px rgba(0,67,131,0.08);
-}
-.estimator-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 18px 0;
-}
-.estimator-pill {
-  border: 1.5px solid var(--line);
-  background: var(--white);
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 10px 14px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.estimator-pill.active {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
-}
-.estimator-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-}
-.estimator-total strong {
-  font-size: clamp(30px, 4vw, 42px);
-  color: var(--blue);
-}
-.estimator-note { color: var(--muted); }
-.brief-box pre {
-  white-space: pre-wrap;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px;
-  font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.brief-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
-}
-.copy-toast { color: var(--blue); font-weight: 700; }
 @media (max-width: 860px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .estimator-card { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .stats-grid { grid-template-columns: 1fr; }
-  .estimator-total { align-items: flex-start; flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-title span,
@@ -2953,11 +2887,6 @@ img {
   font-size: 13.5px;
   color: var(--muted);
   margin: 12px 0 0;
-}
-
-.brief-box h4 {
-  margin: 0 0 12px;
-  font-size: 18px;
 }
 
 /* ---------- redesign responsive ---------- */
