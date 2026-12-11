@@ -2672,54 +2672,10 @@ img {
 }
 
 /* ================================================================
-   Dec 2026 redesign, pillars, proof band, pull-quote, founder,
+   Dec 2026 redesign, pillars, pull-quote, founder,
    3-step brief builder. Warm stone background, charcoal text,
    brand blue #004383 as the single sharp accent.
    ================================================================ */
-
-/* ---------- proof band (directly below the hero) ---------- */
-.proof-band {
-  background: var(--stone);
-  border-bottom: 1px solid var(--line);
-  padding: 34px 0 30px;
-}
-
-.proof-band .proof-label {
-  margin: 0 0 18px;
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.proof-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-}
-
-.proof-stat strong {
-  display: block;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(30px, 4vw, 42px);
-  line-height: 1.05;
-  color: var(--blue);
-  margin-bottom: 6px;
-}
-
-.proof-stat p {
-  margin: 0;
-  font-size: 15.5px;
-  color: var(--ink);
-  line-height: 1.5;
-}
-
-.proof-note {
-  margin: 20px 0 0;
-  font-size: 14px;
-  color: var(--muted);
-}
 
 /* ---------- pillars (3 groups, asymmetric) ---------- */
 .pillar {
@@ -3006,11 +2962,6 @@ img {
 
 /* ---------- redesign responsive ---------- */
 @media (max-width: 860px) {
-  .proof-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
   .pillar,
   .pillar-flip .pillar-copy,
   .pillar-flip .pillar-services {

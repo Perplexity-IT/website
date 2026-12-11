@@ -78,39 +78,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- proof band ---------- */}
-      <section className="proof-band" aria-label="Track record">
-        <div className="container">
-          <p className="proof-label">Proof, not promises</p>
-          <div className="proof-grid">
-            <div className="proof-stat">
-              <strong>5000+</strong>
-              <p>
-                Mailboxes migrated to Microsoft 365 with zero data loss.
-              </p>
-            </div>
-            <div className="proof-stat">
-              <strong>Since 2019</strong>
-              <p>
-                Systems engineer at Les Olson in Salt Lake City, running
-                Microsoft 365 for 1000+ users.
-              </p>
-            </div>
-            <div className="proof-stat">
-              <strong>Salt Lake County</strong>
-              <p>
-                On-site IT support where you work, plus remote service
-                worldwide.
-              </p>
-            </div>
-          </div>
-          <p className="proof-note">
-            Nabin&apos;s own track record from his systems engineering
-            career. Not a client list.
-          </p>
-        </div>
-      </section>
-
       {/* ---------- pillars ---------- */}
       <section className="section" aria-labelledby="services-heading">
         <div className="container">
