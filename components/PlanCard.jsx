@@ -6,14 +6,14 @@ export default function PlanCard() {
       <p className="popular">Most popular</p>
       <h3>Website + Growth Plan</h3>
       <p className="plan-sub">
-        One partner for your website, your rankings, and your ads — priced per
+        One partner for your website, your rankings, and your ads. Priced per
         project, no lock-in.
       </p>
       <ul>
         <li>Custom website, built to rank and bring in calls</li>
-        <li>Local SEO setup — Google Business Profile included</li>
+        <li>Local SEO setup. Google Business Profile included</li>
         <li>Meta &amp; Google ads managed month to month</li>
-        <li>Direct line to Nabin — no account reps, no hand-offs</li>
+        <li>Direct line to Nabin. You talk to the person doing the work</li>
       </ul>
       <a className="btn btn-white" href={MAILTO}>
         Book a call &rarr;

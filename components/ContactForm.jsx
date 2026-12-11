@@ -7,7 +7,7 @@ import { EMAIL } from "../lib/site";
 // Nabin via the visitor's own mail app. Nothing is stored on this site.
 //
 // To switch to direct submission later (Formspree / FormSubmit), set
-// FORM_ENDPOINT below to the service URL — the submit handler posts the
+// FORM_ENDPOINT below to the service URL. the submit handler posts the
 // same fields there instead of opening mailto. No other change needed.
 const FORM_ENDPOINT = ""; // e.g. "https://formspree.io/f/xxxxxx"
 
@@ -53,7 +53,7 @@ export default function ContactForm() {
       return;
     }
 
-    const subject = `New inquiry — ${service} — ${name}`;
+    const subject = `New inquiry: ${service} from ${name}`;
     const body = [
       `Name: ${name}`,
       business ? `Business: ${business}` : null,
@@ -104,14 +104,14 @@ export default function ContactForm() {
           name="message"
           required
           rows={5}
-          placeholder="What do you need — a new website, better rankings, ads, IT help? Include your current website if you have one."
+          placeholder="What do you need? A new website, better rankings, ads, IT help? Include your current website if you have one."
         />
       </label>
       <button type="submit" className="btn btn-black form-submit">
         Send message &rarr;
       </button>
       <p className="form-note">
-        This opens your email app with everything prefilled — nothing is
+        This opens your email app with everything prefilled. Nothing is
         stored on this site. Prefer to write directly?{" "}
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </p>
@@ -122,13 +122,13 @@ export default function ContactForm() {
       )}
       {status === "sent" && (
         <p className="form-status" role="status">
-          Thanks — your message was sent. I reply personally, usually the
+          Thanks. Your message was sent. I reply personally, usually the
           same day.
         </p>
       )}
       {status === "error" && (
         <p className="form-status form-error" role="alert">
-          Something went wrong sending the form — please email me directly at{" "}
+          Something went wrong sending the form. Please email me directly at{" "}
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
         </p>
       )}

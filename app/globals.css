@@ -2,10 +2,11 @@
   --blue: #004383;
   --blue-bright: #0e6db5;
   --blue-soft: #e8f1f8;
-  --ink: #111315;
-  --muted: #5b6066;
-  --line: #e4e9ef;
-  --surface: #f6f8fa;
+  --ink: #1d1a16;
+  --muted: #5d564b;
+  --line: #e4ddd1;
+  --surface: #f6f2ea;
+  --stone: #efe9dd;
   --black: #0b0b0c;
   --white: #ffffff;
   --radius: 14px;
@@ -24,9 +25,16 @@ body {
   margin: 0;
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
-  background: var(--white);
+  background: #faf8f3;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Display face for headlines; body face stays clean and plain. */
+h1,
+h2 {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 600;
 }
 
 a {
@@ -497,7 +505,7 @@ img {
 /* ---------- hero ----------
    Photo hero: the daytime downtown Salt Lake skyline
    (mountains + distinct glass towers)
-   under a dark navy overlay — darkest on the left where the headline
+   under a dark navy overlay, darkest on the left where the headline
    sits, lighter on the right so the valley stays visible. The image
    itself is set inline from page.jsx (HERO_SRC data URI). */
 .hero {
@@ -512,9 +520,9 @@ img {
 }
 
 /* Dark navy overlay: light enough that the downtown buildings and
-   mountains actually show through — the headline stays readable
+   mountains actually show through, the headline stays readable
    because the copy sits on the darker left third, not because the
-   whole photo is buried. (Was 0.90/0.74/0.50/0.34 — that hid the
+   whole photo is buried. (Was 0.90/0.74/0.50/0.34, that hid the
    buildings entirely, which is why the background looked missing.) */
 .hero::before {
   content: "";
@@ -981,7 +989,7 @@ img {
     padding-bottom: 64px;
   }
 
-  /* On narrow screens keep the overlay light too — the photo must
+  /* On narrow screens keep the overlay light too, the photo must
      stay visible; the headline gets a text shadow instead of a
      darker wash. */
   .hero::before {
@@ -1001,7 +1009,7 @@ img {
 }
 
 /* ================================================================
-   v2 — premium landing-page styles
+   v2, premium landing-page styles
    ================================================================ */
 
 /* ---------- scroll reveal (hidden start only when JS runs) ---------- */
@@ -1143,7 +1151,7 @@ img {
   will-change: transform;
 }
 
-/* Mockup pops up on hover (desktop pointer only — no change on touch). */
+/* Mockup pops up on hover (desktop pointer only, no change on touch). */
 @media (hover: hover) {
   .hero-mockup:hover {
     transform: translateY(-6px) scale(1.04);
@@ -2296,16 +2304,6 @@ img {
   position: relative;
   overflow: hidden;
 }
-.bento-grid .card::after {
-  content: "";
-  position: absolute;
-  inset: auto -30% -55% auto;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(14,109,181,0.18), transparent 68%);
-  pointer-events: none;
-}
 .estimator-section { background: var(--surface); }
 .estimator-card {
   display: grid;
@@ -2409,7 +2407,7 @@ img {
   background: rgba(255,255,255,0.72);
 }
 .hero-demo h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
   font-size: clamp(44px, 7vw, 82px);
   line-height: 0.98;
   letter-spacing: -0.035em;
@@ -2465,7 +2463,7 @@ img {
 }
 .hero-card strong {
   display: block;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
   font-size: clamp(30px, 4vw, 44px);
   line-height: 1.05;
   margin-bottom: 24px;
@@ -2536,7 +2534,7 @@ img {
   50% { transform: rotate(-3deg) rotateX(5deg) rotateY(-7deg) translateY(-12px); }
 }
 .section-head h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
   letter-spacing: -0.025em;
 }
 .card {
@@ -2593,7 +2591,7 @@ img {
   border-color: rgba(255, 255, 255, 0.5);
   background: rgba(255, 255, 255, 0.08);
 }
-/* Standing avatar: no frame, no card, no dark backdrop — the figure
+/* Standing avatar: no frame, no card, no dark backdrop, the figure
    stands on the photo itself. */
 .hero-photo .hero-avatar-stage {
   width: min(520px, 100%);
@@ -2671,4 +2669,366 @@ img {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-cursor, .hero-snow { display: none; }
+}
+
+/* ================================================================
+   Dec 2026 redesign, pillars, proof band, pull-quote, founder,
+   3-step brief builder. Warm stone background, charcoal text,
+   brand blue #004383 as the single sharp accent.
+   ================================================================ */
+
+/* ---------- proof band (directly below the hero) ---------- */
+.proof-band {
+  background: var(--stone);
+  border-bottom: 1px solid var(--line);
+  padding: 34px 0 30px;
+}
+
+.proof-band .proof-label {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.proof-stat strong {
+  display: block;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.05;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.proof-stat p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.proof-note {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- pillars (3 groups, asymmetric) ---------- */
+.pillar {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 44px;
+  align-items: start;
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+}
+
+.pillar:first-of-type {
+  border-top: 0;
+  padding-top: 8px;
+}
+
+.pillar-num {
+  display: block;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.pillar-copy h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(26px, 3.4vw, 34px);
+  line-height: 1.15;
+}
+
+.pillar-outcome {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.pillar-copy > p:last-child {
+  margin: 0;
+  font-size: 16.5px;
+  color: var(--muted);
+}
+
+.pillar-services {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pillar-service {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pillar-service:hover {
+  border-color: #c9d8e6;
+  box-shadow: 0 10px 26px rgba(0, 30, 60, 0.08);
+}
+
+.pillar-service .card-icon {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.pillar-service h4 {
+  margin: 0 0 3px;
+  font-size: 18px;
+}
+
+.pillar-service p {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.pillar-service .card-link {
+  font-weight: 650;
+  font-size: 14.5px;
+  color: var(--blue);
+}
+
+/* Flipped pillars: copy on the right, services on the left. */
+.pillar-flip .pillar-copy {
+  order: 2;
+}
+
+.pillar-flip .pillar-services {
+  order: 1;
+}
+
+/* ---------- editorial pull-quote ---------- */
+.pull-quote {
+  padding: 8px 0;
+  max-width: 820px;
+}
+
+.pull-quote-mark {
+  display: block;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 80px;
+  line-height: 0.6;
+  color: var(--blue);
+  margin-bottom: 18px;
+}
+
+.pull-quote blockquote {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.pull-quote figcaption {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- founder note ---------- */
+.founder {
+  background: var(--stone);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 40px;
+}
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.founder-grid h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.4vw, 34px);
+  line-height: 1.15;
+}
+
+.founder-grid p {
+  margin: 0 0 14px;
+  font-size: 17px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.founder-grid p:last-child {
+  margin-bottom: 0;
+}
+
+.founder-grid .founder-link {
+  font-weight: 650;
+}
+
+/* ---------- 3-step brief builder ---------- */
+.est-steps {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.est-step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.est-step-dot.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.est-step-dot.done {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.est-step-label {
+  margin-right: 10px;
+}
+
+.est-step-label.active {
+  color: var(--ink);
+}
+
+.est-group-label {
+  margin: 20px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.est-group-label:first-of-type {
+  margin-top: 0;
+}
+
+.est-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.est-field .optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.est-field input,
+.est-field select,
+.est-field textarea {
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 400;
+  padding: 11px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  width: 100%;
+}
+
+.est-field input:focus,
+.est-field select:focus,
+.est-field textarea:focus {
+  outline: 2px solid var(--blue-bright);
+  outline-offset: 0;
+  border-color: var(--blue-bright);
+}
+
+.est-field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.est-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.est-hint {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+.brief-box h4 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+/* ---------- redesign responsive ---------- */
+@media (max-width: 860px) {
+  .proof-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pillar,
+  .pillar-flip .pillar-copy,
+  .pillar-flip .pillar-services {
+    grid-template-columns: 1fr;
+    order: initial;
+  }
+
+  .pillar {
+    gap: 24px;
+    padding: 32px 0;
+  }
+
+  .founder {
+    padding: 28px 24px;
+  }
+
+  .founder-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }

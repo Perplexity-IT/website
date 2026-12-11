@@ -75,7 +75,7 @@ export default function Header() {
               •
             </span>
             <span className="hide-mobile">
-              Websites, SEO, ads, AI &amp; IT — one partner
+              Websites, SEO, ads, AI and IT. One partner
             </span>
           </span>
           <span className="util-right">
@@ -87,7 +87,7 @@ export default function Header() {
 
       <div className="container mega-wrap" ref={navRef}>
         <nav className="nav-row" aria-label="Main">
-          <Link href="/" className="logo-link" aria-label="Perplexity IT — home">
+          <Link href="/" className="logo-link" aria-label="Perplexity IT, home">
             <img
               className="logo-img"
               src={LOGO_SRC}
@@ -183,7 +183,7 @@ export default function Header() {
           >
             <div className="mega-grid">
               <div>
-                <p className="mega-col-label">Get customers</p>
+                <p className="mega-col-label">Growth &amp; Web</p>
                 {getCustomers.map((s) => (
                   <Link
                     key={s.id}
@@ -196,7 +196,7 @@ export default function Header() {
                 ))}
               </div>
               <div>
-                <p className="mega-col-label">Build &amp; support</p>
+                <p className="mega-col-label">Modern IT &amp; Security</p>
                 {buildSupport.map((s) => (
                   <Link
                     key={s.id}
@@ -209,7 +209,7 @@ export default function Header() {
                 ))}
               </div>
               <div>
-                <p className="mega-col-label">AI services</p>
+                <p className="mega-col-label">24/7 AI Automation</p>
                 {aiServices.map((s) => (
                   <Link
                     key={s.id}

@@ -3,9 +3,9 @@ import { LINKEDIN, MAILTO } from "../../lib/site";
 import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd";
 
 export const metadata = {
-  title: "About Nabin Pokhrel — Perplexity IT",
+  title: "About Nabin Pokhrel | Perplexity IT",
   description:
-    "Nabin Pokhrel is a systems engineer and builder in Salt Lake City with 7+ years in IT — Microsoft 365, Azure, Entra ID — now building websites, ad campaigns, and AI services for businesses and individuals worldwide.",
+    "Nabin Pokhrel is a systems engineer and builder in Salt Lake City with 7+ years in IT. Microsoft 365, Azure, Entra ID. Now building websites, ad campaigns, and AI services for businesses and individuals worldwide.",
   alternates: { canonical: "/about" },
 };
 
@@ -20,10 +20,10 @@ export default function About() {
       />
       <div className="page-head">
         <p className="eyebrow">About</p>
-        <h1>Nabin Pokhrel — engineer, builder, one-person company</h1>
+        <h1>Nabin Pokhrel, engineer and builder, one-person company</h1>
         <p className="author-byline">
-          By Nabin Pokhrel — systems engineer, 7+ years in IT; Microsoft
-          Azure Administrator (AZ-104) and AWS Solutions Architect —
+          By Nabin Pokhrel. Systems engineer, 7+ years in IT. Microsoft
+          Azure Administrator (AZ-104) and AWS Solutions Architect
           Associate.{" "}
           <a
             href={LINKEDIN}
@@ -46,15 +46,19 @@ export default function About() {
               zero downtime.
             </p>
             <p>
-              Outside work I build things — lottery tools, a live TV app, a
+              Outside work I build things: lottery tools, a live TV app, a
               trading desktop, a flight radar, games, an animated series.
               Perplexity IT is where those two sides meet: the discipline of
               enterprise IT and the speed of someone who ships.
             </p>
             <p>
-              When you hire Perplexity IT, you get me — not a sales rep, not
+              When you hire Perplexity IT, you get me. Not a sales rep, not
               a ticket queue. I scope the work, build it, and answer your
               emails.
+            </p>
+            <p>
+              Perplexity IT is my own small company. It is not the
+              Perplexity AI search engine. We share a name and nothing else.
             </p>
             <p style={{ marginTop: 24 }}>
               <a className="btn btn-black" href={MAILTO}>
@@ -76,7 +80,7 @@ export default function About() {
           <article className="card">
             <h3>7+ years in IT</h3>
             <p>
-              Systems administration at scale — Microsoft 365, Azure, Entra
+              Systems administration at scale. Microsoft 365, Azure, Entra
               ID, Intune, and PowerShell automation.
             </p>
           </article>
@@ -84,13 +88,13 @@ export default function About() {
             <h3>Certified</h3>
             <p>
               Microsoft Azure Administrator (AZ-104), AWS Solutions Architect
-              — Associate, CompTIA Cloud+ and Project+.
+              Associate, CompTIA Cloud+ and Project+.
             </p>
           </article>
           <article className="card">
             <h3>Builder</h3>
             <p>
-              Nine shipped products and counting — web apps, games, and
+              Nine shipped products and counting. Web apps, games, and
               content platforms built end to end.
             </p>
           </article>

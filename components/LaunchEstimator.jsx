@@ -1,25 +1,71 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { EMAIL } from "../lib/site";
+import { EMAIL, PILLARS, SERVICES } from "../lib/site";
 
-const OPTIONS = [
-  { id: "motion", label: "Signature motion" },
-  { id: "seo", label: "SEO setup" },
-  { id: "ai", label: "AI chatbot" },
-  { id: "ads", label: "Ads launch setup" },
+const serviceById = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
+
+const BUSINESS_TYPES = [
+  "Local service business (roofing, landscaping, cleaning, trades)",
+  "Restaurant, cafe, or retail shop",
+  "Professional services (law, accounting, real estate, clinic)",
+  "Online business or e-commerce",
+  "Personal site or portfolio",
+  "Something else",
 ];
 
+const GOALS = [
+  "Get more calls and leads",
+  "Sell products or services online",
+  "Look professional and trustworthy",
+  "Replace an old website",
+  "Fix email or IT problems",
+  "Something else",
+];
+
+const TIMELINES = [
+  "As soon as possible",
+  "This month",
+  "Next 1 to 2 months",
+  "Just exploring for now",
+];
+
+const STEP_LABELS = ["What you need", "About your business", "Your contact"];
+
 export default function LaunchEstimator() {
-  const [selected, setSelected] = useState(["motion", "seo"]);
+  const [step, setStep] = useState(1);
+  const [selected, setSelected] = useState([]);
+  const [businessType, setBusinessType] = useState(BUSINESS_TYPES[0]);
+  const [goal, setGoal] = useState(GOALS[0]);
+  const [timeline, setTimeline] = useState(TIMELINES[1]);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [notes, setNotes] = useState("");
   const [copied, setCopied] = useState(false);
 
   const brief = useMemo(() => {
-    const picks = OPTIONS.filter((o) => selected.includes(o.id))
-      .map((o) => o.label)
-      .join(", ");
-    return `Hi Nabin,\n\nI want a Perplexity IT project quote.\n\nBusiness:\nWebsite goal:\nServices I am interested in: ${picks || "Website"}\nTimeline:\nBudget range:\n\nPlease reply with next steps.`;
-  }, [selected]);
+    const picks =
+      selected.length > 0
+        ? selected.map((id) => serviceById[id].title).join(", ")
+        : "Not sure yet";
+    return `Hi Nabin,
+
+I want a Perplexity IT project quote.
+
+Services I am interested in: ${picks}
+Business type: ${businessType}
+Website goal: ${goal}
+Timeline: ${timeline}
+
+Name: ${name || "[your name]"}
+Email: ${email || "[your email]"}
+Anything else: ${notes || "-"}
+
+Please reply with next steps.`;
+  }, [selected, businessType, goal, timeline, name, email, notes]);
+
+  const emailValid = email.includes("@") && email.includes(".");
+  const canSend = name.trim().length > 0 && emailValid;
 
   function toggle(id) {
     setSelected((prev) =>
@@ -37,53 +83,218 @@ export default function LaunchEstimator() {
     }
   }
 
+  const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(
+    "Perplexity IT project quote"
+  )}&body=${encodeURIComponent(brief)}`;
+
   return (
     <div className="estimator-card">
       <div className="estimator-main">
         <p className="eyebrow">Get a quote</p>
-        <h3>Pick what you need, get one flat quote</h3>
+        <h3>Build your brief in three steps</h3>
         <p>
-          Pick the pieces you want. Perplexity IT quotes one flat price
-          before work starts — no price list, no surprises.
+          Pick what you need, tell me a little about your business, and the
+          brief opens in your email ready to send. No account, no form
+          stored anywhere. Your email app sends it.
         </p>
-        <div className="estimator-options" aria-label="Project options">
-          {OPTIONS.map((o) => {
-            const active = selected.includes(o.id);
+
+        <div
+          className="est-steps"
+          aria-label={`Step ${step} of 3: ${STEP_LABELS[step - 1]}`}
+        >
+          {STEP_LABELS.map((label, i) => {
+            const n = i + 1;
+            const state =
+              n === step ? "active" : n < step ? "done" : "";
             return (
-              <button
-                key={o.id}
-                type="button"
-                className={active ? "estimator-pill active" : "estimator-pill"}
-                aria-pressed={active}
-                onClick={() => toggle(o.id)}
-              >
-                {o.label}
-              </button>
+              <span key={label} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                <span className={`est-step-dot ${state}`} aria-hidden="true">
+                  {n < step ? "✓" : n}
+                </span>
+                <span className={`est-step-label ${state}`}>{label}</span>
+              </span>
             );
           })}
         </div>
-        <p className="estimator-note">
-          Perplexity IT: flat quote confirmed on a call, you own the site and
-          accounts, monthly help can be cancelled anytime.
-        </p>
+
+        {step === 1 && (
+          <div>
+            {PILLARS.map((pillar) => (
+              <div key={pillar.id}>
+                <p className="est-group-label">{pillar.title}</p>
+                <div className="estimator-options" aria-label={pillar.title}>
+                  {pillar.services.map((id) => {
+                    const s = serviceById[id];
+                    const active = selected.includes(id);
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        className={
+                          active
+                            ? "estimator-pill active"
+                            : "estimator-pill"
+                        }
+                        aria-pressed={active}
+                        onClick={() => toggle(s.id)}
+                      >
+                        {s.title}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+            <p className="estimator-note">
+              Pick one or more. Not sure yet? Leave it blank and say so in
+              step 3.
+            </p>
+            <div className="est-nav">
+              <button
+                type="button"
+                className="btn btn-black"
+                onClick={() => setStep(2)}
+              >
+                Continue &rarr;
+              </button>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div>
+            <label className="est-field">
+              What kind of business is it?
+              <select
+                value={businessType}
+                onChange={(e) => setBusinessType(e.target.value)}
+              >
+                {BUSINESS_TYPES.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="est-field">
+              What do you want the website or project to do?
+              <select value={goal} onChange={(e) => setGoal(e.target.value)}>
+                {GOALS.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="est-field">
+              When do you want to start?
+              <select
+                value={timeline}
+                onChange={(e) => setTimeline(e.target.value)}
+              >
+                {TIMELINES.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="est-nav">
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={() => setStep(1)}
+              >
+                &larr; Back
+              </button>
+              <button
+                type="button"
+                className="btn btn-black"
+                onClick={() => setStep(3)}
+              >
+                Continue &rarr;
+              </button>
+            </div>
+          </div>
+        )}
+
+        {step === 3 && (
+          <div>
+            <label className="est-field">
+              Your name
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Jane Smith"
+                autoComplete="name"
+              />
+            </label>
+            <label className="est-field">
+              Your email
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="jane@yourbusiness.com"
+                autoComplete="email"
+              />
+            </label>
+            <label className="est-field">
+              Anything else <span className="optional">(optional)</span>
+              <textarea
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Your current website, what you like or dislike, anything Nabin should know."
+              />
+            </label>
+            {!canSend && (
+              <p className="est-hint">
+                Add your name and email to send the brief.
+              </p>
+            )}
+            <div className="est-nav">
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={() => setStep(2)}
+              >
+                &larr; Back
+              </button>
+              {canSend ? (
+                <a className="btn btn-black" href={mailtoHref}>
+                  Send by email &rarr;
+                </a>
+              ) : (
+                <button type="button" className="btn btn-black" disabled aria-disabled="true">
+                  Send by email &rarr;
+                </button>
+              )}
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={copyBrief}
+              >
+                {copied ? "Brief copied" : "Copy brief"}
+              </button>
+            </div>
+            {copied ? <p className="copy-toast">Brief copied</p> : null}
+            <p className="estimator-note" style={{ marginTop: 16 }}>
+              Perplexity IT quotes one flat price before work starts. No
+              price list. What you are quoted is what you pay. You own the
+              site and accounts, and monthly help can be cancelled anytime.
+            </p>
+          </div>
+        )}
       </div>
+
       <div className="brief-box">
-        <h4>Copyable project brief</h4>
+        <h4>Your brief</h4>
         <pre>{brief}</pre>
-        <div className="brief-actions">
-          <button type="button" className="btn btn-black" onClick={copyBrief}>
-            {copied ? "Brief copied" : "Copy this brief"}
-          </button>
-          <a
-            className="btn btn-outline"
-            href={`mailto:${EMAIL}?subject=${encodeURIComponent(
-              "Perplexity IT project quote"
-            )}&body=${encodeURIComponent(brief)}`}
-          >
-            Email it
-          </a>
-        </div>
-        {copied ? <p className="copy-toast">Brief copied</p> : null}
+        <p className="estimator-note">
+          This is what Nabin receives. Nothing is sent until you press
+          &ldquo;Send by email&rdquo; and your own email app opens.
+        </p>
       </div>
     </div>
   );

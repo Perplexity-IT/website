@@ -3,7 +3,7 @@ import ContactForm from "../../components/ContactForm";
 import BreadcrumbJsonLd from "../../components/BreadcrumbJsonLd";
 
 export const metadata = {
-  title: "Contact — Perplexity IT",
+  title: "Contact | Perplexity IT",
   description:
     "Contact Perplexity IT in Salt Lake City: email nabin@perplexityit.com to book a call about web development, SEO, Meta ads, Google ads, email migration, managed DMARC, IT services, an AI chatbot, or an AI phone receptionist.",
   alternates: { canonical: "/contact" },
@@ -22,7 +22,7 @@ export default function Contact() {
         <p className="eyebrow">Contact</p>
         <h1>Let&apos;s talk</h1>
         <p>
-          Tell me what you need — a website, better
+          Tell me what you need. A website, better
           rankings, ads that bring in leads, an AI chatbot or phone
           receptionist, email migration, or IT help. I reply personally,
           usually the same day.
@@ -36,9 +36,9 @@ export default function Contact() {
               <h2>Send a message</h2>
               <p>
                 Fill this in and it opens your email app with everything
-                prefilled — or write to me directly at{" "}
+                prefilled. Or write to me directly at{" "}
                 <a href={MAILTO}>{EMAIL}</a>. Include a link to your current
-                website if you have one — I&apos;ll take a look before we talk.
+                website if you have one. I&apos;ll take a look before we talk.
               </p>
               <ContactForm />
             </div>
@@ -51,12 +51,12 @@ export default function Contact() {
               </a>
               <h2 style={{ marginTop: 32 }}>Where</h2>
               <p>
-                Salt Lake City, Utah — working with businesses and individuals worldwide.
+                Salt Lake City, Utah. Working with businesses and individuals worldwide.
                 On-site IT support is available in Salt Lake County.
               </p>
               <h2 style={{ marginTop: 32 }}>What happens next</h2>
               <p>
-                I read every message myself and reply with next steps — and a
+                I read every message myself and reply with next steps, and a
                 flat quote if the work is clear enough to price.
               </p>
             </div>

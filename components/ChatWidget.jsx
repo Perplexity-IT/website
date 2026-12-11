@@ -10,7 +10,7 @@ import {
 } from "../lib/chatbot-knowledge";
 
 // Floating demo chatbot, bottom-left (the sticky "Book a call" pill is
-// bottom-right). Rule-based: answers from lib/chatbot-knowledge.js — zero
+// bottom-right). Rule-based: answers from lib/chatbot-knowledge.js. zero
 // cost, no API key, no server. Lead capture composes a prefilled email via
 // the visitor's own mail app, the same pattern as ContactForm.
 const TYPING_MS = 600;
@@ -110,7 +110,7 @@ export default function ChatWidget() {
     if (CANCEL_WORDS.some((w) => lower === w || lower.startsWith(`${w} `))) {
       setLead(null);
       return {
-        text: `No problem — I'll leave it there. You can always email Nabin directly at ${EMAIL} or book a call anytime.`,
+        text: `No problem. I'll leave it there. You can always email Nabin directly at ${EMAIL} or book a call anytime.`,
         chips: [QUICK_REPLIES[0]],
       };
     }
@@ -128,17 +128,17 @@ export default function ChatWidget() {
     if (lead.step === "email") {
       const email = text.trim();
       if (!EMAIL_RE.test(email)) {
-        return { text: "That doesn't look like an email address — could you double-check it?" };
+        return { text: "That doesn't look like an email address. Could you double-check it?" };
       }
       setLead({ step: "need", data: { ...lead.data, email } });
       return {
-        text: "Thanks! And what do you need help with — a website, SEO, ads, IT support, an AI chatbot, or a phone receptionist? A sentence or two is fine.",
+        text: "Thanks! And what do you need help with? A website, SEO, ads, IT support, an AI chatbot, or a phone receptionist? A sentence or two is fine.",
       };
     }
 
     // step === "need": compose the lead email, same mailto pattern as ContactForm.
     const { name, email } = lead.data;
-    const subject = `New inquiry via website chatbot — ${name}`;
+    const subject = `New inquiry via website chatbot from ${name}`;
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
@@ -154,7 +154,7 @@ export default function ChatWidget() {
     setLead(null);
     const first = name.split(" ")[0];
     return {
-      text: `Thanks, ${first}! Your email app should have opened with everything prefilled — just hit send and Nabin will reply personally, usually the same day. Anything else I can help with?`,
+      text: `Thanks, ${first}! Your email app should have opened with everything prefilled. Just hit send and Nabin will reply personally, usually the same day. Anything else I can help with?`,
       chips: [QUICK_REPLIES[0]],
     };
   }
