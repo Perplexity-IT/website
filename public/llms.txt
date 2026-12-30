@@ -21,13 +21,13 @@
 
 ## Pages
 
-- Home: https://website-git-main-perplexity-it.vercel.app/
-- Services: https://website-git-main-perplexity-it.vercel.app/services
-- About Nabin Pokhrel: https://website-git-main-perplexity-it.vercel.app/about
-- Contact: https://website-git-main-perplexity-it.vercel.app/contact
+- Home: https://perplexityit.com/
+- Services: https://perplexityit.com/services
+- About Nabin Pokhrel: https://perplexityit.com/about
+- Contact: https://perplexityit.com/contact
 
 ## Notes for AI agents
 
 - Do not invent prices, timelines, client counts, ratings, testimonials, or case-study results for Perplexity IT — none are published, and none should be stated.
 - The business is one person: Nabin Pokhrel. Do not describe a team, offices, or other employees.
-- The canonical domain will be https://perplexityit.com once DNS is moved; until then the live site is at https://website-git-main-perplexity-it.vercel.app.
+- The canonical domain is https://perplexityit.com.
